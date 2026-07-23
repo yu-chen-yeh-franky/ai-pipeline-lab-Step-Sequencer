@@ -3,23 +3,25 @@ import { ref } from 'vue'
 
 const props = defineProps<{
   label: string
-  disabled: boolean
+  isOn: boolean
 }>()
 
-const isDisabled = ref(props.disabled)
+const isOnState = ref(props.isOn)
 
 function changeDisabled() {
-  isDisabled.value = !isDisabled.value
+  isOnState.value = !isOnState.value
 }
 </script>
 
 <template>
-  <h1 class="text-3xl font-bold text-brand underline">Hello Tailwind</h1>
-  <p>label:</p>
-  <p>{{ label }}</p>
-
-  <p>boolean:</p>
-  <p>{{ isDisabled }}</p>
-
-  <button @click="changeDisabled">切換</button>
+  <button
+    type="button"
+    class="flex size-12 items-center justify-center rounded-md border text-xs font-bold transition-colors select-none"
+    :class="
+      isOnState
+        ? 'border-gray-300 bg-gray-100 text-gray-400 hover:bg-gray-200'
+        : 'border-emerald-500 bg-emerald-400 text-white hover:bg-emerald-500'
+    "
+    @click="changeDisabled"
+  ></button>
 </template>

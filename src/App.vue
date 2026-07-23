@@ -10,7 +10,7 @@ import MusicCell from './components/MusicCell.vue'
 
     <div class="wrapper">
       <HelloWorld msg="You did it!" />
-      <MusicCell label="franky" :disabled="false"></MusicCell>
+      <MusicCell label="franky" :isOn="false"></MusicCell>
 
       <nav>
         <RouterLink to="/">Home</RouterLink>
