@@ -14,6 +14,7 @@ function changeDisabled() {
 </script>
 
 <template>
+  <h1 class="text-3xl font-bold text-brand underline">Hello Tailwind</h1>
   <p>label:</p>
   <p>{{ label }}</p>
 
