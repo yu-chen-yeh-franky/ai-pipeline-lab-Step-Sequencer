@@ -30,6 +30,11 @@ export default mergeConfig(viteConfig, defineConfig({
           enabled: true,
           headless: true,
           provider: playwright({}),
+          // 固定埠並綁 127.0.0.1,避開 Windows 保留埠範圍造成的 EACCES
+          api: {
+            host: '127.0.0.1',
+            port: 6009
+          },
           instances: [{
             browser: 'chromium'
           }]
