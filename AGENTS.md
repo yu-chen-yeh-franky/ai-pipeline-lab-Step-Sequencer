@@ -1,5 +1,9 @@
 # AGENTS.md
 
+## 溝通語言
+
+- 一律使用繁體中文回答。
+
 ## 專案簡介
 
 Vue 3 + TypeScript + Vite 專案，使用 Tailwind CSS v4、Pinia、Vue Router。
