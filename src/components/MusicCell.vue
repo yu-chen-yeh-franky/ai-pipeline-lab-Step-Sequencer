@@ -1,22 +1,20 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref } from 'vue';
 
 const props = defineProps<{
-  label: string
-  isOn: boolean
-}>()
+  isOn: boolean;
+}>();
 
-const isOnState = ref(props.isOn)
+const isOnState = ref(props.isOn);
 
 function changeIsOnState() {
-  isOnState.value = !isOnState.value
+  isOnState.value = !isOnState.value;
 }
 </script>
 
 <template>
   <button
     type="button"
-    :aria-label="label"
     :aria-pressed="isOnState"
     class="flex size-12 items-center justify-center rounded-md border text-xs font-bold transition-colors select-none"
     :class="

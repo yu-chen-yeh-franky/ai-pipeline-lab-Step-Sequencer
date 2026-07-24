@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
+import { expect, userEvent, within } from 'storybook/test';
+
 import MusicCell from '../components/MusicCell.vue';
 
 const meta = {
   title: 'Main/MusicCell',
   component: MusicCell,
   argTypes: {
-    label: { control: 'text' },
     isOn: { control: 'boolean' },
   },
   args: {
-    label: 'C',
     isOn: false,
   },
 } satisfies Meta<typeof MusicCell>;
@@ -34,8 +34,22 @@ export const BasicOn: Story = {
   }),
   args: {
     //👇 The args you need here will depend on your component
-    label: 'on',
     isOn: true,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const cell = canvas.getByRole('button');
+
+    // 初始為開啟狀態
+    await expect(cell).toHaveAttribute('aria-pressed', 'true');
+
+    // 點擊後切換為關閉狀態
+    await userEvent.click(cell);
+    await expect(cell).toHaveAttribute('aria-pressed', 'false');
+
+    // 再點一次切回開啟狀態
+    await userEvent.click(cell);
+    await expect(cell).toHaveAttribute('aria-pressed', 'true');
   },
 };
 
@@ -49,7 +63,51 @@ export const BasicOff: Story = {
   }),
   args: {
     //👇 The args you need here will depend on your component
-    label: 'off',
     isOn: false,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const cell = canvas.getByRole('button');
+
+    // 初始為關閉狀態
+    await expect(cell).toHaveAttribute('aria-pressed', 'false');
+
+    // 點擊後切換為開啟狀態
+    await userEvent.click(cell);
+    await expect(cell).toHaveAttribute('aria-pressed', 'true');
+
+    // 再點一次切回關閉狀態
+    await userEvent.click(cell);
+    await expect(cell).toHaveAttribute('aria-pressed', 'false');
+  },
+};
+
+// 鍵盤操作也能切換狀態(button 的無障礙行為)
+export const KeyboardToggle: Story = {
+  render: (args) => ({
+    components: { MusicCell },
+    setup() {
+      return { args };
+    },
+    template: '<MusicCell v-bind="args" />',
+  }),
+  args: {
+    isOn: false,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const cell = canvas.getByRole('button');
+
+    // Tab 聚焦到按鈕
+    await userEvent.tab();
+    await expect(cell).toHaveFocus();
+
+    // 按 Enter 切換為開啟
+    await userEvent.keyboard('{Enter}');
+    await expect(cell).toHaveAttribute('aria-pressed', 'true');
+
+    // 按空白鍵切回關閉
+    await userEvent.keyboard(' ');
+    await expect(cell).toHaveAttribute('aria-pressed', 'false');
   },
 };

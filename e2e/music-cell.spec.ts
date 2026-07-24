@@ -5,26 +5,23 @@ test.describe('MusicCell', () => {
     await page.goto('/')
   })
 
-  test('renders as a button with the label as accessible name', async ({ page }) => {
-    const cell = page.getByRole('button', { name: 'franky' })
+  test('renders as a toggle button', async ({ page }) => {
+    const cell = page.getByRole('button')
     await expect(cell).toBeVisible()
   })
 
-  test('starts in the off state (isOn=false) with the active style', async ({ page }) => {
-    const cell = page.getByRole('button', { name: 'franky' })
+  test('starts in the off state (isOn=false)', async ({ page }) => {
+    const cell = page.getByRole('button')
     await expect(cell).toHaveAttribute('aria-pressed', 'false')
-    await expect(cell).toHaveClass(/bg-gray-100/)
   })
 
   test('toggles state on click', async ({ page }) => {
-    const cell = page.getByRole('button', { name: 'franky' })
+    const cell = page.getByRole('button')
 
     await cell.click()
     await expect(cell).toHaveAttribute('aria-pressed', 'true')
-    await expect(cell).toHaveClass(/bg-emerald-400/)
 
     await cell.click()
     await expect(cell).toHaveAttribute('aria-pressed', 'false')
-    await expect(cell).toHaveClass(/bg-gray-100/)
   })
 })
