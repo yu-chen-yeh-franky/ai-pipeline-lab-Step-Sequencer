@@ -1,16 +1,21 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router';
+import DefaultLayout from './layouts/DefaultLayout.vue';
 </script>
 
 <template>
-  <header>
-    <nav>
-      <RouterLink to="/">Home</RouterLink>
-      <RouterLink to="/about">About</RouterLink>
-    </nav>
-  </header>
+  <DefaultLayout>
+    <template #sidebar>
+      <div>
+        <RouterLink to="/">Home</RouterLink>
+      </div>
+      <div>
+        <RouterLink to="/about">About</RouterLink>
+      </div>
+    </template>
 
-  <RouterView />
+    <RouterView />
+  </DefaultLayout>
 </template>
 
 <style scoped></style>

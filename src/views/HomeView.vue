@@ -3,7 +3,5 @@ import MusicCell from '../components/MusicCell.vue';
 </script>
 
 <template>
-  <main>
-    <MusicCell :isOn="false"></MusicCell>
-  </main>
+  <MusicCell :isOn="false"></MusicCell>
 </template>
