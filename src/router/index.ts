@@ -10,6 +10,11 @@ const router = createRouter({
       component: HomeView,
     },
     {
+      path: '/sequencer',
+      name: 'sequencer',
+      component: () => import('../views/SequencerView.vue'),
+    },
+    {
       path: '/about',
       name: 'about',
       // route level code-splitting

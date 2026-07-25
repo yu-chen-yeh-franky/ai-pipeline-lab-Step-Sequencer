@@ -2,6 +2,11 @@
 
 This template should help get you started developing with Vue 3 in Vite.
 
+新增20個常見的 Digital Audio Workstation 的 step sequencer 會用到的元件放在代做清單中, 已經有的不要重複生成
+
+備註好用的提示詞:
+/loop 讀取 docs/component-backlog.md,挑「待做」區第一個未勾選的元件,使用 create-component skill 建立元件與 stories,執行 npm run lint 與 npm run type-check 確認通過後,把該項目移到「已完成」區並附一行簡述。若待做清單已空就結束迴圈。每輪只做一個元件。
+
 ## Recommended IDE Setup
 
 [VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
