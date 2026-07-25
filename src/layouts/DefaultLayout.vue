@@ -26,7 +26,12 @@ function toggleSidebar() {
       <button class="hamburger" type="button" aria-label="切換側欄" @click="toggleSidebar">
         ☰
       </button>
-      <slot name="header"></slot>
+      <!-- 包一層是為了讓插進來的內容能吃滿剩下的寬度、自己排版 -->
+      <div class="header-slot">
+        <slot name="header">
+          <span class="header-fallback">YU CHEN YEH - Franky</span>
+        </slot>
+      </div>
     </header>
 
     <div class="body">
@@ -56,9 +61,25 @@ function toggleSidebar() {
   padding: 0 16px;
   background: #fff; /* sticky 時要有底色,否則內容會透上來 */
   border-bottom: 1px solid #e5e7eb;
+  /* 很淡的一層陰影,讓 header 稍微浮在內容之上 */
+  box-shadow: 0 1px 2px rgb(17 24 39 / 4%);
   position: sticky;
   top: 0;
   z-index: 10;
+}
+
+.header-slot {
+  flex: 1; /* 吃掉漢堡按鈕以外的寬度 */
+  min-width: 0; /* 讓插槽內容的 ellipsis 生效 */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-fallback {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
 }
 
 .body {
@@ -82,10 +103,28 @@ function toggleSidebar() {
 /* 桌機版預設隱藏漢堡按鈕 */
 .hamburger {
   display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: -8px; /* 視覺上對齊 header 的 padding,不讓按鈕看起來外凸 */
   border: 0;
+  border-radius: 8px;
   background: transparent;
-  font-size: 20px;
+  color: #374151;
+  font-size: 18px;
+  line-height: 1;
   cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.hamburger:hover {
+  background: #f3f4f6;
+}
+
+.hamburger:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 1px;
 }
 
 /* ---- 手機版(≤768px):側欄變成蓋在內容上的抽屜 ---- */

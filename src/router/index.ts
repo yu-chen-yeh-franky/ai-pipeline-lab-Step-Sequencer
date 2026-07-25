@@ -3,6 +3,11 @@ import { createRouter, createWebHistory } from 'vue-router';
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    // 首頁直接導到音序器
+    {
+      path: '/',
+      redirect: '/sequencer',
+    },
     {
       path: '/sequencer',
       name: 'sequencer',
