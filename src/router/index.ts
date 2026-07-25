@@ -24,6 +24,56 @@ const router = createRouter({
       name: 'sequencer-variant-3',
       component: () => import('../views/variants/SequencerVariant3.vue'),
     },
+    {
+      path: '/variants/sequencer/4',
+      name: 'sequencer-variant-4',
+      component: () => import('../views/variants/SequencerVariant4.vue'),
+    },
+    {
+      path: '/variants/sequencer/5',
+      name: 'sequencer-variant-5',
+      component: () => import('../views/variants/SequencerVariant5.vue'),
+    },
+    {
+      path: '/variants/sequencer/6',
+      name: 'sequencer-variant-6',
+      component: () => import('../views/variants/SequencerVariant6.vue'),
+    },
+    {
+      path: '/variants/sequencer/7',
+      name: 'sequencer-variant-7',
+      component: () => import('../views/variants/SequencerVariant7.vue'),
+    },
+    {
+      path: '/variants/sequencer/8',
+      name: 'sequencer-variant-8',
+      component: () => import('../views/variants/SequencerVariant8.vue'),
+    },
+    {
+      path: '/variants/sequencer/9',
+      name: 'sequencer-variant-9',
+      component: () => import('../views/variants/SequencerVariant9.vue'),
+    },
+    {
+      path: '/variants/sequencer/10',
+      name: 'sequencer-variant-10',
+      component: () => import('../views/variants/SequencerVariant10.vue'),
+    },
+    {
+      path: '/variants/sequencer/11',
+      name: 'sequencer-variant-11',
+      component: () => import('../views/variants/SequencerVariant11.vue'),
+    },
+    {
+      path: '/variants/sequencer/12',
+      name: 'sequencer-variant-12',
+      component: () => import('../views/variants/SequencerVariant12.vue'),
+    },
+    {
+      path: '/variants/sequencer/13',
+      name: 'sequencer-variant-13',
+      component: () => import('../views/variants/SequencerVariant13.vue'),
+    },
   ],
 });
 
