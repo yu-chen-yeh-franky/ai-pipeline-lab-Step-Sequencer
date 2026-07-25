@@ -1,11 +1,23 @@
-# franky-edm
+# franky - step sequencer
 
-This template should help get you started developing with Vue 3 in Vite.
+這是我在研究如何搭配 claude code，才能真正的放大開發效率
+而此專案目標是 做一個 Digital Audio Workstation ( step sequencer )
 
-新增20個常見的 Digital Audio Workstation 的 step sequencer 會用到的元件放在代做清單中, 已經有的不要重複生成
+整體思想是利用AI 自動生成30多個可能會用到的Vue 元件
+在把元件素材給AI 接著才寫規格，設計第一版 step sequencer
+調整好第一版 step sequencer 後，在自動生成多種不同的變體
+就像是操作一群工程師去根據這個目前的設計去改良，然後等AI生成好後我再去收成成果
+目前我實驗起來效果還不錯，有個初始成果
 
-備註好用的提示詞:
+## 以下是一些開發的紀錄 代整理
+
+新增20個常見的 Digital Audio Workstation 的 step sequencer 會用到的元件放在docs\component-backlog.md 的代做清單中, 已經有的不要重複生成
+
+人工檢查 docs\component-backlog.md 後, 可以自行做一些調整，接著在執行以下指令
+
+```
 /loop 讀取 docs/component-backlog.md,挑「待做」區第一個未勾選的元件,使用 create-component skill 建立元件與 stories,執行 npm run lint 與 npm run type-check 確認通過後,把該項目移到「已完成」區並附一行簡述。若待做清單已空就結束迴圈。每輪只做一個元件。
+```
 
 7/25 開發紀錄:
 
