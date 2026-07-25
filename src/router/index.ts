@@ -1,28 +1,30 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
+import { createRouter, createWebHistory } from 'vue-router';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      path: '/',
-      name: 'home',
-      component: HomeView,
-    },
-    {
       path: '/sequencer',
       name: 'sequencer',
       component: () => import('../views/SequencerView.vue'),
     },
+    // --- 設計變體比較用:行為與 /sequencer 完全相同,只有呈現方式不同 ---
     {
-      path: '/about',
-      name: 'about',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () => import('../views/AboutView.vue'),
+      path: '/variants/sequencer/1',
+      name: 'sequencer-variant-1',
+      component: () => import('../views/variants/SequencerVariant1.vue'),
+    },
+    {
+      path: '/variants/sequencer/2',
+      name: 'sequencer-variant-2',
+      component: () => import('../views/variants/SequencerVariant2.vue'),
+    },
+    {
+      path: '/variants/sequencer/3',
+      name: 'sequencer-variant-3',
+      component: () => import('../views/variants/SequencerVariant3.vue'),
     },
   ],
-})
+});
 
-export default router
+export default router;

@@ -26,7 +26,7 @@ function toggleSidebar() {
       <button class="hamburger" type="button" aria-label="切換側欄" @click="toggleSidebar">
         ☰
       </button>
-      <slot name="header">Logo / 使用者選單</slot>
+      <slot name="header"></slot>
     </header>
 
     <div class="body">
