@@ -79,6 +79,15 @@ function toggleSidebar() {
   overflow-y: auto; /* 只讓主內容區捲動,header/sidebar 不動 */
 }
 
+/* 桌機版預設隱藏漢堡按鈕 */
+.hamburger {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
 /* ---- 手機版(≤768px):側欄變成蓋在內容上的抽屜 ---- */
 @media (max-width: 768px) {
   .hamburger {
@@ -87,6 +96,8 @@ function toggleSidebar() {
   .sidebar {
     position: fixed;
     inset: 56px auto 0 0; /* 從 header 下緣一路到底,靠左 */
+    width: 240px; /* 固定寬度(fixed 脫離 flex,基底的 flex 寬度會失效) */
+    max-width: 80vw; /* 小螢幕時不要蓋滿整個畫面 */
     z-index: 9;
     background: #fff;
     transform: translateX(-100%); /* 預設收起(移出畫面左側) */
@@ -95,14 +106,5 @@ function toggleSidebar() {
   .sidebar.open {
     transform: none; /* 展開時滑回原位 */
   }
-}
-
-/* 桌機版預設隱藏漢堡按鈕 */
-.hamburger {
-  display: none;
-  border: 0;
-  background: transparent;
-  font-size: 20px;
-  cursor: pointer;
 }
 </style>
