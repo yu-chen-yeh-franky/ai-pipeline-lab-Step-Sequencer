@@ -1,4 +1,9 @@
 {
   "extends": "@tsconfig/node24/tsconfig.json",
-  "include": ["./**/*"]
+  "include": ["./**/*"],
+  "compilerOptions": {
+    // page.evaluate() 的 callback 在瀏覽器中執行,需要 DOM 型別
+    // (DOM.Iterable 才能對 HTMLCollection 等做 spread/for...of)
+    "lib": ["ESNext", "DOM", "DOM.Iterable"]
+  }
 }
