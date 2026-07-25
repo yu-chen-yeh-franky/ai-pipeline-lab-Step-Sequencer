@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
+import { ref } from 'vue';
 
 import StepTrack from '../../components/sequencer/StepTrack.vue';
 
@@ -21,15 +22,32 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// 基本狀態:沒有標示播放位置的步進列
-export const Basic: Story = {
-  render: (args) => ({
+// StepTrack 是受控元件(props down, events up),
+// 由 story 自己保存 steps 並在 toggle-step 時更新,才看得到點擊後的變化。
+function renderControlled(args: {
+  steps: boolean[];
+  currentStep?: number;
+  trackName?: string;
+}) {
+  return {
     components: { StepTrack },
     setup() {
-      return { args };
+      const steps = ref([...args.steps]);
+
+      function onToggleStep(stepIndex: number) {
+        steps.value[stepIndex] = !steps.value[stepIndex];
+      }
+
+      return { args, steps, onToggleStep };
     },
-    template: '<StepTrack v-bind="args" />',
-  }),
+    template:
+      '<StepTrack v-bind="args" :steps="steps" @toggle-step="onToggleStep" />',
+  };
+}
+
+// 基本狀態:沒有標示播放位置的步進列
+export const Basic: Story = {
+  render: renderControlled,
   args: {
     steps: [true, false, false, true, false, false, true, false],
     trackName: 'Kick',
@@ -50,21 +68,19 @@ export const Basic: Story = {
       canvasElement.querySelector('[aria-current="step"]'),
     ).toBeNull();
 
-    // 點擊某一步可以切換開關狀態
+    // 點擊某一步會上拋該步索引,父層更新後狀態跟著切換
     await userEvent.click(cells[1]!);
     await expect(cells[1]).toHaveAttribute('aria-pressed', 'true');
+
+    // 其他步不受影響
+    await expect(cells[0]).toHaveAttribute('aria-pressed', 'true');
+    await expect(cells[2]).toHaveAttribute('aria-pressed', 'false');
   },
 };
 
 // 標示目前播放位置的步進列
 export const WithCurrentStep: Story = {
-  render: (args) => ({
-    components: { StepTrack },
-    setup() {
-      return { args };
-    },
-    template: '<StepTrack v-bind="args" />',
-  }),
+  render: renderControlled,
   args: {
     steps: [true, false, true, false, true, false, true, false],
     currentStep: 2,
@@ -87,13 +103,7 @@ export const WithCurrentStep: Story = {
 
 // 沒有音軌名稱時仍提供預設的無障礙標籤
 export const WithoutTrackName: Story = {
-  render: (args) => ({
-    components: { StepTrack },
-    setup() {
-      return { args };
-    },
-    template: '<StepTrack v-bind="args" />',
-  }),
+  render: renderControlled,
   args: {
     steps: [false, false, false, false],
     trackName: undefined,
@@ -109,13 +119,7 @@ export const WithoutTrackName: Story = {
 
 // 鍵盤操作也能逐步聚焦並切換各步狀態(無障礙行為)
 export const KeyboardToggle: Story = {
-  render: (args) => ({
-    components: { StepTrack },
-    setup() {
-      return { args };
-    },
-    template: '<StepTrack v-bind="args" />',
-  }),
+  render: renderControlled,
   args: {
     steps: [false, false, false],
     trackName: 'Hat',

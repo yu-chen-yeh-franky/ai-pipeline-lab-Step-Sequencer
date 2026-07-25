@@ -10,6 +10,9 @@ import DefaultLayout from './layouts/DefaultLayout.vue';
         <RouterLink to="/">Home</RouterLink>
       </div>
       <div>
+        <RouterLink to="/sequencer">Sequencer</RouterLink>
+      </div>
+      <div>
         <RouterLink to="/about">About</RouterLink>
       </div>
     </template>

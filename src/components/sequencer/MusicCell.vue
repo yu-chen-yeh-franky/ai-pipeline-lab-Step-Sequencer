@@ -1,27 +1,25 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-
-const props = defineProps<{
+defineProps<{
+  // 這一格目前是否開啟(由父層控制)
   isOn: boolean;
 }>();
 
-const isOnState = ref(props.isOn);
-
-function changeIsOnState() {
-  isOnState.value = !isOnState.value;
-}
+const emit = defineEmits<{
+  // 使用者點擊時上拋,由父層決定要不要改變狀態
+  toggle: [];
+}>();
 </script>
 
 <template>
   <button
     type="button"
-    :aria-pressed="isOnState"
+    :aria-pressed="isOn"
     class="flex size-12 items-center justify-center rounded-md border text-xs font-bold transition-colors select-none"
     :class="
-      isOnState
+      isOn
         ? 'border-emerald-500 bg-emerald-400 text-white hover:bg-emerald-500'
         : 'border-gray-300 bg-gray-100 text-gray-400 hover:bg-gray-200'
     "
-    @click="changeIsOnState"
+    @click="emit('toggle')"
   ></button>
 </template>
