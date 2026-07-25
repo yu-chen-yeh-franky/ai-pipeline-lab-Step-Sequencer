@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import XYPad from '../components/XYPad.vue';
+import XYPad from '../components/synth/XYPad.vue';
 
 const meta = {
   title: 'Main/XYPad',

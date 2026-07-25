@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import LoopRegionControl from '../components/LoopRegionControl.vue';
+import LoopRegionControl from '../components/transport/LoopRegionControl.vue';
 
 const meta = {
   title: 'Main/LoopRegionControl',

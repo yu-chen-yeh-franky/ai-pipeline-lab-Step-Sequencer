@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import AccentLane from '../components/AccentLane.vue';
+import AccentLane from '../components/sequencer/AccentLane.vue';
 
 const meta = {
   title: 'Main/AccentLane',

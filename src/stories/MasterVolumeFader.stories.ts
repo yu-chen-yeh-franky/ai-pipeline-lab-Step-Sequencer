@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import MasterVolumeFader from '../components/MasterVolumeFader.vue';
+import MasterVolumeFader from '../components/mixer/MasterVolumeFader.vue';
 
 const meta = {
   title: 'Main/MasterVolumeFader',

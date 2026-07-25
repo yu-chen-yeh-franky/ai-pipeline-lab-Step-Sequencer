@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import MixerChannelStrip from '../components/MixerChannelStrip.vue';
+import MixerChannelStrip from '../components/mixer/MixerChannelStrip.vue';
 
 const meta = {
   title: 'Main/MixerChannelStrip',

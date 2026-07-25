@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import BpmControl from '../components/BpmControl.vue';
+import BpmControl from '../components/transport/BpmControl.vue';
 
 const meta = {
   title: 'Main/BpmControl',

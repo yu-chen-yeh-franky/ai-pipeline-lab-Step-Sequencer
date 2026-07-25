@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import StepTrack from '../components/StepTrack.vue';
+import StepTrack from '../components/sequencer/StepTrack.vue';
 
 const meta = {
   title: 'Main/StepTrack',

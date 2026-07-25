@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import PatternSelector from '../components/PatternSelector.vue';
+import PatternSelector from '../components/sequencer/PatternSelector.vue';
 
 const meta = {
   title: 'Main/PatternSelector',

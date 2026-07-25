@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import FilterCutoffKnob from '../components/FilterCutoffKnob.vue';
+import FilterCutoffKnob from '../components/synth/FilterCutoffKnob.vue';
 
 const meta = {
   title: 'Main/FilterCutoffKnob',

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import PlayDirectionSelector from '../components/PlayDirectionSelector.vue';
+import PlayDirectionSelector from '../components/sequencer/PlayDirectionSelector.vue';
 
 const meta = {
   title: 'Main/PlayDirectionSelector',

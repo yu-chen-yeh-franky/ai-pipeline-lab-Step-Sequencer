@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import ADSREnvelope from '../components/ADSREnvelope.vue';
+import ADSREnvelope from '../components/synth/ADSREnvelope.vue';
 
 const meta = {
   title: 'Main/ADSREnvelope',

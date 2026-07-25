@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import QuantizeSelector from '../components/QuantizeSelector.vue';
+import QuantizeSelector from '../components/transport/QuantizeSelector.vue';
 
 const meta = {
   title: 'Main/QuantizeSelector',

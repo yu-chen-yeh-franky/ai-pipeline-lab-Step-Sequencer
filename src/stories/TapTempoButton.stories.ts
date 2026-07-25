@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import TapTempoButton from '../components/TapTempoButton.vue';
+import TapTempoButton from '../components/transport/TapTempoButton.vue';
 
 const meta = {
   title: 'Main/TapTempoButton',

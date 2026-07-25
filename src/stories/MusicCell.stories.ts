@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import MusicCell from '../components/MusicCell.vue';
+import MusicCell from '../components/sequencer/MusicCell.vue';
 
 const meta = {
   title: 'Main/MusicCell',

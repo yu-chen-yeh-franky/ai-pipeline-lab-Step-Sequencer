@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import MusicCell from '../components/MusicCell.vue';
+import MusicCell from '../components/sequencer/MusicCell.vue';
 </script>
 
 <template>

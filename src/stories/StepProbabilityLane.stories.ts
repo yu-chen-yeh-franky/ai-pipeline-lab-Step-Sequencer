@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import StepProbabilityLane from '../components/StepProbabilityLane.vue';
+import StepProbabilityLane from '../components/sequencer/StepProbabilityLane.vue';
 
 const meta = {
   title: 'Main/StepProbabilityLane',

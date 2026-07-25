@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import SwingControl from '../components/SwingControl.vue';
+import SwingControl from '../components/transport/SwingControl.vue';
 
 const meta = {
   title: 'Main/SwingControl',

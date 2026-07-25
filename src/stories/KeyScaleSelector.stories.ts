@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import KeyScaleSelector from '../components/KeyScaleSelector.vue';
+import KeyScaleSelector from '../components/synth/KeyScaleSelector.vue';
 
 const meta = {
   title: 'Main/KeyScaleSelector',

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import PatternLengthControl from '../components/PatternLengthControl.vue';
+import PatternLengthControl from '../components/sequencer/PatternLengthControl.vue';
 
 const meta = {
   title: 'Main/PatternLengthControl',

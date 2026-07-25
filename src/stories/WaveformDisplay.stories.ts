@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, within } from 'storybook/test';
 
-import WaveformDisplay from '../components/WaveformDisplay.vue';
+import WaveformDisplay from '../components/mixer/WaveformDisplay.vue';
 
 // 產生一段正弦波取樣供示範
 const sine = Array.from({ length: 128 }, (_, i) =>

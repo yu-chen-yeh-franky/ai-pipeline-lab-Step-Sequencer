@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import TrackControls from '../components/TrackControls.vue';
+import TrackControls from '../components/sequencer/TrackControls.vue';
 
 const meta = {
   title: 'Main/TrackControls',

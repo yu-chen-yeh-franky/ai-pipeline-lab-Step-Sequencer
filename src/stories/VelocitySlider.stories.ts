@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import VelocitySlider from '../components/VelocitySlider.vue';
+import VelocitySlider from '../components/sequencer/VelocitySlider.vue';
 
 const meta = {
   title: 'Main/VelocitySlider',

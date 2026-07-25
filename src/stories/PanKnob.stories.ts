@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import PanKnob from '../components/PanKnob.vue';
+import PanKnob from '../components/mixer/PanKnob.vue';
 
 const meta = {
   title: 'Main/PanKnob',

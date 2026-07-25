@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, within } from 'storybook/test';
 
-import LevelMeter from '../components/LevelMeter.vue';
+import LevelMeter from '../components/mixer/LevelMeter.vue';
 
 const meta = {
   title: 'Main/LevelMeter',

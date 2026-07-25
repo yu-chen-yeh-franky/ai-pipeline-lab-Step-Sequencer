@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, userEvent, within } from 'storybook/test';
 
-import TransportControls from '../components/TransportControls.vue';
+import TransportControls from '../components/transport/TransportControls.vue';
 
 const meta = {
   title: 'Main/TransportControls',

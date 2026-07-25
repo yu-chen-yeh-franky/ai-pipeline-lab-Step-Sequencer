@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import { expect, within } from 'storybook/test';
 
-import MasterClockDisplay from '../components/MasterClockDisplay.vue';
+import MasterClockDisplay from '../components/transport/MasterClockDisplay.vue';
 
 const meta = {
   title: 'Main/MasterClockDisplay',
