@@ -15,5 +15,10 @@ const config: StorybookConfig = {
       docgen: 'vue-component-meta',
     },
   },
+  // GitHub Pages 部署在子路徑下,由 CI 帶入 BASE_PATH
+  viteFinal: async (config) => {
+    config.base = process.env.BASE_PATH ?? '/'
+    return config
+  },
 }
 export default config

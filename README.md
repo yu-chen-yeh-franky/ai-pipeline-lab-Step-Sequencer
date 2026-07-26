@@ -1,15 +1,21 @@
-# 我如何用 Claude Code 設計一條開發流水線(以 DAW step sequencer 為例)
+# Claude Code Pipeline Lab
 
-一個 16 步的鼓機也稱為 step sequencer。橫軸是時間、縱軸是音色,把格子點亮就等於在那一拍放一個音。功能很單純,但它從元件、規格到最後的畫面設計,幾乎沒有一行是我手寫的。
+## 我如何用 Claude Code 設計一條開發流水線(以 DAW step sequencer 為例)
+
+這是一個實驗性專案。我想驗證的不是「AI 能不能寫程式」,
+而是能不能把 Claude Code 組成一條**生成 → 收斂 → 再生成**的開發流水線,
+讓我從「寫程式」變成「寫規格 + 設計 AI 的工作流程」。
+
+**最終我做出了一個可以實際操作的音樂編輯器**——
+一個 16 步的鼓機,也稱為 step sequencer。
+橫軸是時間、縱軸是音色,把格子點亮就等於在那一拍放一個音。
+功能很單純,但它從元件、規格到最後的畫面設計,幾乎沒有一行是我手寫的。
 
 完成效果如下:
 ![](demo_img_gif/demo.gif)
 
-> 專案已開源:[github.com/你的帳號/專案名](https://github.com/...)
+> 專案已開源:[github.com/yu-chen-yeh-franky/claude-code-pipeline-lab](https://github.com/yu-chen-yeh-franky/claude-code-pipeline-lab)
 > 本文提到的 SKILL、spec 都在 repo 裡。
-
-這是我為了嘗試一種新AI工作流而做的實驗性專案
-此文章記錄了我是如何從 "寫程式" 變成 "寫規格 + 設計 AI 的工作流程"
 
 專案技術棧: Vue 3 + Storybook
 
@@ -17,9 +23,9 @@
 
 以下都是我自己寫的 Claude Code skill,不是內建功能,原始碼都在 repo 裡:
 
-- **[create-component](https://github.com/.../blob/main/.claude/skills/create-component/SKILL.md)**
+- **[create-component](https://github.com/yu-chen-yeh-franky/claude-code-pipeline-lab/blob/main/.claude/skills/create-component/SKILL.md)**
   建元件時,元件 + stories + Showcase 註冊三者成對產生
-- **[view-variants](https://github.com/.../blob/main/.claude/skills/view-variants/SKILL.md)**
+- **[view-variants](https://github.com/yu-chen-yeh-franky/claude-code-pipeline-lab/blob/main/.claude/skills/view-variants/SKILL.md)**
   對一個 view 一次生成 N 個視覺變體供挑選
 
 ## 核心模式
@@ -132,7 +138,7 @@ AI 生成的code 成本很低，所以策略是大量生成再人工挑選
 
 換句話說:大量生成不只是為了產能,也是為了讓我有東西可以判斷。
 
-專案原始碼:[github.com/你的帳號/專案名](https://github.com/...)
+專案原始碼:[github.com/yu-chen-yeh-franky/claude-code-pipeline-lab](https://github.com/yu-chen-yeh-franky/claude-code-pipeline-lab)
 
 裡面包含本文提到的所有 SKILL、`docs/step-sequencer-spec.md` 完整規格,
 以及十個視覺變體的實際程式碼。

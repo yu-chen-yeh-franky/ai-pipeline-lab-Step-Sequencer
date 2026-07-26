@@ -7,6 +7,8 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // GitHub Pages 部署在子路徑下,由 CI 帶入 BASE_PATH
+  base: process.env.BASE_PATH ?? '/',
   plugins: [vue(), vueDevTools(), tailwindcss()],
   resolve: {
     alias: {

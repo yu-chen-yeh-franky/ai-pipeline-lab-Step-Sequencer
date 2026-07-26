@@ -1,0 +1,64 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同時只跑一個部署,新的 push 會取消進行中的舊部署
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # GitHub Pages 專案站台會掛在 /<repo>/ 底下
+      - name: Resolve base path
+        run: echo "REPO_BASE=/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_ENV"
+
+      # 含 type-check,型別錯誤會讓部署直接失敗
+      - name: Build Vue app
+        run: npm run build
+        env:
+          BASE_PATH: ${{ env.REPO_BASE }}
+
+      - name: Build Storybook
+        run: npm run build-storybook -- --output-dir dist/storybook
+        env:
+          BASE_PATH: ${{ env.REPO_BASE }}storybook/
+
+      # vue-router 用 history mode,直接開子路徑需要 fallback
+      - name: Add SPA fallback
+        run: cp dist/index.html dist/404.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
