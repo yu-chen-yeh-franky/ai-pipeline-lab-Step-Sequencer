@@ -1,36 +1,69 @@
-# franky - step sequencer
+# 我如何用 Claude Code 設計一條開發流水線(以 DAW step sequencer 為例)
 
-這是我在研究如何搭配 claude code，才能真正的放大開發效率
+一個 16 步的鼓機也稱為 step sequencer。橫軸是時間、縱軸是音色,把格子點亮就等於在那一拍放一個音。功能很單純,但它從元件、規格到最後的畫面設計,幾乎沒有一行是我手寫的。
 
-而此專案目標是 做一個 Digital Audio Workstation ( step sequencer )，效果如下:
+完成效果如下:
 ![](demo_img_gif/demo.gif)
 
-我記錄了專案是如何結合AI 進行開發的，包含提示詞與我用到SKILL
+> 專案已開源:[github.com/你的帳號/專案名](https://github.com/...)
+> 本文提到的 SKILL、spec 都在 repo 裡。
 
-整體核心是要最大化的利用 AI 可以低成本生成程式碼的能力
+這是我為了嘗試一種新AI工作流而做的實驗性專案
+此文章記錄了我是如何從 "寫程式" 變成 "寫規格 + 設計 AI 的工作流程"
 
-## 開發步驟如下:
+專案技術棧: Vue 3 + Storybook
 
-1. 利用AI 自動生成約 30個 可能是 step sequencer 需要的 Vue 元件 與 對應的 Storybook 方便查看元件效果
+## 我準備的 SKILL
 
-利用以下提示詞生成要做的元件清單
+以下都是我自己寫的 Claude Code skill,不是內建功能,原始碼都在 repo 裡:
+
+- **[create-component](https://github.com/.../blob/main/.claude/skills/create-component/SKILL.md)**
+  建元件時,元件 + stories + Showcase 註冊三者成對產生
+- **[view-variants](https://github.com/.../blob/main/.claude/skills/view-variants/SKILL.md)**
+  對一個 view 一次生成 N 個視覺變體供挑選
+
+## 核心模式
+AI 生成的code 成本很低，所以策略是大量生成再人工挑選
+
+主要流程為:
+1. AI自動元件量產
+2. 人類撰寫規格
+3. AI實作規格
+4. AI自動生成多種視覺變體
+
+## 階段一:大量生成元件(發散)
+目標是: 生成約 30個 可能是 step sequencer 需要的 Vue 元件 與 對應的 Storybook 方便查看元件效果
+
+先講為什麼第一步是這個。
+
+我對音樂軟體的領域知識其實不足,沒辦法在動手前就想清楚
+一個 step sequencer 該長什麼樣、需要哪些控制項。
+
+所以我把「生成元件」當成領域探索的手段:
+讓 AI 列出它認為需要的元件,我就能從清單裡反推這類工具的組成。
+順便也驗證了 AI 有沒有能力做出這些東西。
+
+這一步的產出有兩個:一批可用的元件,以及我對這個領域的理解。
+
+
+我是先使用以下提示詞生成代做的元件清單:
 
 ```
-新增30個常見的 Digital Audio Workstation 的 step sequencer 會用到的元件放在docs\component-backlog.md 的代做清單中, 已經有的不要重複生成
+新增30個常見的 Digital Audio Workstation 的 step sequencer 會用到的元件放在docs/component-backlog.md 的代做清單中, 已經有的不要重複生成
 ```
 
-人工檢查 docs\component-backlog.md 後, 可以自行做一些調整，接著在執行以下指令，就可以去睡覺等明早來收成一堆UI
+而我再檢查 docs/component-backlog.md 沒問題後，接著在執行以下提示詞，就可以去睡覺等明早來收成一堆UI (大約跑了兩個小時)
 
 ```
 /loop 讀取 docs/component-backlog.md,挑「待做」區第一個未勾選的元件,使用 create-component skill 建立元件與 stories,執行 npm run lint 與 npm run type-check 確認通過後,把該項目移到「已完成」區並附一行簡述。若待做清單已空就結束迴圈。每輪只做一個元件。
 ```
 
-等到元件都生成好後，可以在 Storybook 中查看效果
+等到元件都生成好後，我就利用 Storybook 查看效果元件的效果，而這些元件也包含著測試
 ![](demo_img_gif/epicpen_jfVP3H3zE7.png)
 
+## 階段二:寫規格(收斂)
 
-2. 提供以下提示詞，請AI來生成規格spec
-
+提供以下提示詞，請AI來生成規格spec
 ```
 我要做一個 Digital Audio Workstation 的 step sequencer
 而目前已經有做好一些元件放在 @src/components/
@@ -39,9 +72,9 @@
 請將此需求寫成一份 spec 放在 docs 資料夾中
 ```
 
-3. 會看到AI生成了規格 docs\step-sequencer-spec.md
-4. 人工介入，對規格進行調整，我傾向先不要把規格寫得太複雜，盡量簡化
-5. 利用AI 請它提供適合實作 docs\step-sequencer-spec.md 的提示詞範本，可能生成如下提示詞
+會看到AI生成了規格 docs/step-sequencer-spec.md
+而我自行對規格進行了些調整，我傾向先不要把規格寫得太複雜，盡量簡化
+接著利用AI，請它提供適合實作 docs/step-sequencer-spec.md 的提示詞範本，它為我生成了如下的提示詞
 ```
 請閱讀 docs/step-sequencer-spec.md 並完整實作這份 spec。
 
@@ -53,35 +86,53 @@
 5. 完成後執行 npm run lint、npm run type-check 和單元測試,全部通過才算完成,並逐條對照第 10 節驗收標準回報結果。
 6. 音訊部分無法自動測試,最後告訴我如何手動驗證(啟動方式與操作步驟)。
 ```
-確認沒問題後，就將此提示詞餵給AI，開始自動實作
+確認沒問題後，我將此提示詞餵給AI，開始自動實作 (大約跑了15分鐘)
 
-6. 實作完成後，會看到第一個原始版本，(src\views\SequencerView.vue)，我測試效果後發現還不錯
+
+## 階段三:視覺變體(再發散)
+
+實作完成後，會看到第一個原始版本，(src/views/SequencerView.vue)，我測試效果後發現還不錯
 功能正常，但我對畫面有些意見 覺得有點太精簡了
 ![](demo_img_gif/epicpen_bAz2XQFju9.png)
 
-7. 所以我想利用 view-variants SKILL 生成多個變體版本，再進行挑選 (細節可以查看: .claude\skills\view-variants\SKILL.md)
-   例如執行以下SKILL 指令
+
+我想利用 view-variants SKILL 生成多個變體版本，再進行挑選 (細節可以查看: .claude/skills/view-variants/SKILL.md)
+
+所以我執行以下SKILL 指令
 
 ```
 /view-variants @src/views/SequencerView.vue  請新增十個變體
 ```
-最終AI做了許多嘗試，生成的各種不同的展示效果，給我挑選
+最終AI做了許多嘗試，生成的各種不同的展示效果，給我挑選 (大約跑了15分鐘)
 ![](demo_img_gif/epicpen_AI6uFILv0s.png)
 ![](demo_img_gif/epicpen_FeYxvyTqTK.png)
 ![](demo_img_gif/epicpen_5VJIhDNzmW.png)
 
+## 總結
 
-8. 完成，我這次的工作流實驗算是順利達成
+回頭看整個流程,我實際動手的地方只有五個:
 
-## 總結:
-這整體的想法核心是，以前總是由架構師先去要求工程師做出一些基礎UI
+| 階段 | 我做了什麼 |
+|------|-----------|
+| 元件量產 | 檢查 backlog 清單,刪掉不需要的元件 |
+| 寫規格 | 刪減 AI 生成的 spec,砍掉過度設計的部分 |
+| 實作 | 確認 AI 產出的實作提示詞範圍正確 |
+| 第一版驗收 | 手動測試音訊,判斷畫面太精簡 |
+| 視覺變體 | 從十個變體中挑選較優秀的設計 |
 
-而架構師再對 基礎的 UI 進行檢查與設計規格
+過程中沒有寫程式，而是再做整體判斷與規劃
 
-接著請工程師開始依據規格實作
-而最後再依據第一版本進行各種修改
+**因為探索的成本降到接近零之後,
+可以先大量生成再挑,而不是一次做對**
 
-現在這流程就是讓AI大量的參與模糊且隨機的探索行為
+我認為最難的還是寫規格那一步，
+規格難寫是因為我一開始不知道自己要什麼
+階段一之所以存在,本質上是在補這個缺口——
+先用低成本的生成把領域摸熟,規格才寫得出來。
 
-我的角色變成寫規格與設計AI的工作流程
+換句話說:大量生成不只是為了產能,也是為了讓我有東西可以判斷。
 
+專案原始碼:[github.com/你的帳號/專案名](https://github.com/...)
+
+裡面包含本文提到的所有 SKILL、`docs/step-sequencer-spec.md` 完整規格,
+以及十個視覺變體的實際程式碼。
