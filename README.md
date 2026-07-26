@@ -14,6 +14,10 @@
 完成效果如下:
 ![](demo_img_gif/demo.gif)
 
+## 線上 Demo
+
+- **[Step Sequencer 實際操作](https://yu-chen-yeh-franky.github.io/ai-pipeline-lab-Step-Sequencer/)** — 成品本體,點格子就會發聲
+- **[Storybook 元件庫](https://yu-chen-yeh-franky.github.io/ai-pipeline-lab-Step-Sequencer/storybook/)** — 階段一量產出來的所有元件
 
 專案技術棧: Vue 3 + Storybook
 
@@ -64,6 +68,9 @@ AI 生成的code 成本很低，所以策略是大量生成再人工挑選
 
 等到元件都生成好後，我就利用 Storybook 查看效果元件的效果，而這些元件也包含著測試
 ![](demo_img_gif/epicpen_jfVP3H3zE7.png)
+
+這批元件已經部署上線,可以直接瀏覽:
+**[Storybook — 所有元件 Gallery](https://yu-chen-yeh-franky.github.io/ai-pipeline-lab-Step-Sequencer/storybook/?path=/story/overview-%E6%89%80%E6%9C%89%E5%85%83%E4%BB%B6--gallery)**
 
 ## 階段二:寫規格(收斂)
 
