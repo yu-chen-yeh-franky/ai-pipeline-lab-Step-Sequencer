@@ -14,8 +14,6 @@
 完成效果如下:
 ![](demo_img_gif/demo.gif)
 
-> 專案已開源:[github.com/yu-chen-yeh-franky/ai-pipeline-lab-Step-Sequencer](https://github.com/yu-chen-yeh-franky/ai-pipeline-lab-Step-Sequencer)
-> 本文提到的 SKILL、spec 都在 repo 裡。
 
 專案技術棧: Vue 3 + Storybook
 
@@ -137,8 +135,3 @@ AI 生成的code 成本很低，所以策略是大量生成再人工挑選
 先用低成本的生成把領域摸熟,規格才寫得出來。
 
 換句話說:大量生成不只是為了產能,也是為了讓我有東西可以判斷。
-
-專案原始碼:[github.com/yu-chen-yeh-franky/ai-pipeline-lab-Step-Sequencer](https://github.com/yu-chen-yeh-franky/ai-pipeline-lab-Step-Sequencer)
-
-裡面包含本文提到的所有 SKILL、`docs/step-sequencer-spec.md` 完整規格,
-以及十個視覺變體的實際程式碼。
