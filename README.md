@@ -25,9 +25,9 @@
 
 以下都是我自己寫的 Claude Code skill,不是內建功能,原始碼都在 repo 裡:
 
-- **[create-component](https://github.com/yu-chen-yeh-franky/ai-pipeline-lab-Step-Sequencer/blob/main/.claude/skills/create-component/SKILL.md)**
-  建元件時,元件 + stories + Showcase 註冊三者成對產生
-- **[view-variants](https://github.com/yu-chen-yeh-franky/ai-pipeline-lab-Step-Sequencer/blob/main/.claude/skills/view-variants/SKILL.md)**
+- **[create-component](https://github.com/yu-chen-yeh-franky/ai-pipeline-lab-Step-Sequencer/blob/master/.claude/skills/create-component/SKILL.md)**
+  建元件時,元件 + stories + Showcase 三者一併產生
+- **[view-variants](https://github.com/yu-chen-yeh-franky/ai-pipeline-lab-Step-Sequencer/blob/master/.claude/skills/view-variants/SKILL.md)**
   對一個 view 一次生成 N 個視覺變體供挑選
 
 ## 核心模式
@@ -54,19 +54,47 @@ AI 生成的code 成本很低，所以策略是大量生成再人工挑選
 這一步的產出有兩個:一批可用的元件,以及我對這個領域的理解。
 
 
-我是先使用以下提示詞生成代做的元件清單:
+我是先使用以下提示詞生成待做的元件清單:
 
 ```
-新增30個常見的 Digital Audio Workstation 的 step sequencer 會用到的元件放在docs/component-backlog.md 的代做清單中, 已經有的不要重複生成
+新增30個常見的 Digital Audio Workstation 的 step sequencer 會用到的元件放在docs/component-backlog.md 的待做清單中, 已經有的不要重複生成
+```
+產出的 docs/component-backlog.md 長這樣——分成「待做」與「已完成」兩區,
+AI 每做完一個元件就把它從上面搬到下面,並附一行簡述:
+
+```markdown
+# 元件待做清單(Component Backlog)
+
+自動產生元件的迴圈會從這裡挑第一個未勾選的項目,完成後打勾並附一行簡述。
+
+## 待做
+
+- [ ] BpmControl
+- [ ] VelocitySlider
+- [ ] TransportControls
+- [ ] SwingControl
+- [ ] ADSREnvelope
+- [ ] FilterCutoffKnob
+- [ ] MixerChannelStrip
+...(共約 30 項)
+
+## 已完成
+
+- [x] StepTrack — 以多個 MusicCell 組成的單軌步進列,支援音軌名稱與 aria-current 標示目前播放位置
 ```
 
-而我再檢查 docs/component-backlog.md 沒問題後，接著在執行以下提示詞，就可以去睡覺等明早來收成一堆UI (大約跑了兩個小時)
+這份清單同時是我的領域筆記:光看 AI 列出 SwingControl、Quantize、ADSR、Pan 這些名字,
+就大致知道一台 step sequencer 是由哪些控制項組成的。
+完整清單在 [docs/component-backlog.md](docs/component-backlog.md)。
+
+
+而我檢查 docs/component-backlog.md 沒問題後，接著再執行以下提示詞，就可以去睡覺等明早來收成一堆UI (大約跑了兩個小時)
 
 ```
 /loop 讀取 docs/component-backlog.md,挑「待做」區第一個未勾選的元件,使用 create-component skill 建立元件與 stories,執行 npm run lint 與 npm run type-check 確認通過後,把該項目移到「已完成」區並附一行簡述。若待做清單已空就結束迴圈。每輪只做一個元件。
 ```
 
-等到元件都生成好後，我就利用 Storybook 查看效果元件的效果，而這些元件也包含著測試
+等到元件都生成好後，我就利用 Storybook 查看元件的效果，而這些元件也包含著測試
 ![](demo_img_gif/epicpen_jfVP3H3zE7.png)
 
 這批元件已經部署上線,可以直接瀏覽:
@@ -79,11 +107,12 @@ AI 生成的code 成本很低，所以策略是大量生成再人工挑選
 我要做一個 Digital Audio Workstation 的 step sequencer
 而目前已經有做好一些元件放在 @src/components/
 我需要有基礎的電子音樂的編輯版面 使用者可以開關 @src/components/sequencer/MusicCell.vue
-來決定到該時間點 是否撥放聲音
+來決定到該時間點 是否播放聲音
 請將此需求寫成一份 spec 放在 docs 資料夾中
 ```
 
-會看到AI生成了規格 docs/step-sequencer-spec.md
+會看到AI生成了規格 [docs/step-sequencer-spec.md](docs/step-sequencer-spec.md)。
+
 而我自行對規格進行了些調整，我傾向先不要把規格寫得太複雜，盡量簡化
 接著利用AI，請它提供適合實作 docs/step-sequencer-spec.md 的提示詞範本，它為我生成了如下的提示詞
 ```
@@ -92,7 +121,7 @@ AI 生成的code 成本很低，所以策略是大量生成再人工挑選
 要求:
 1. 嚴格照 spec 的範圍實作,「本期不包含」列出的項目一律不要做,也不要自行加料。
 2. 實作順序:types → Pinia store(含單元測試)→ MusicCell/StepTrack 受控化改造(含更新 stories 與既有測試)→ useAudioEngine → SequencerView 與路由。
-3. 若實作過程中發現需要「新增」spec 未涵蓋的新元件,使用 create-component skill(@.claude/skills/create-component/SKILL.md)建立,確保元件、stories、Showcase 註冊三者成對產生;既有元件的「修改」則不適用此流程,直接依 spec 第 7 節改造。
+3. 若實作過程中發現需要「新增」spec 未涵蓋的新元件,使用 create-component skill(@.claude/skills/create-component/SKILL.md)建立,確保元件、stories、Showcase 註冊三者一併產生;既有元件的「修改」則不適用此流程,直接依 spec 第 7 節改造。
 4. 動手改 MusicCell/StepTrack 之前,先讀現有的元件、stories 和測試,沿用專案既有的寫法與命名慣例。
 5. 完成後執行 npm run lint、npm run type-check 和單元測試,全部通過才算完成,並逐條對照第 10 節驗收標準回報結果。
 6. 音訊部分無法自動測試,最後告訴我如何手動驗證(啟動方式與操作步驟)。
@@ -114,7 +143,7 @@ AI 生成的code 成本很低，所以策略是大量生成再人工挑選
 ```
 /view-variants @src/views/SequencerView.vue  請新增十個變體
 ```
-最終AI做了許多嘗試，生成的各種不同的展示效果，給我挑選 (大約跑了15分鐘)
+最終AI做了許多嘗試，生成了各種不同的展示效果，給我挑選 (大約跑了15分鐘)
 ![](demo_img_gif/epicpen_AI6uFILv0s.png)
 ![](demo_img_gif/epicpen_FeYxvyTqTK.png)
 ![](demo_img_gif/epicpen_5VJIhDNzmW.png)
@@ -123,21 +152,19 @@ AI 生成的code 成本很低，所以策略是大量生成再人工挑選
 
 回頭看整個流程,我實際動手的地方只有五個:
 
-| 階段 | 我做了什麼 |
-|------|-----------|
-| 元件量產 | 檢查 backlog 清單,刪掉不需要的元件 |
-| 寫規格 | 刪減 AI 生成的 spec,砍掉過度設計的部分 |
-| 實作 | 確認 AI 產出的實作提示詞範圍正確 |
-| 第一版驗收 | 手動測試音訊,判斷畫面太精簡 |
-| 視覺變體 | 從十個變體中挑選較優秀的設計 |
+1. [ 元件量產檢查 backlog 清單 ] => 刪掉不需要的元件
+2. [ 寫規格 ] => 刪減 AI 生成的 spec,砍掉過度設計的部分
+3. [ 實作 ] => 確認 AI 產出的實作提示詞範圍正確
+4. [ 第一版驗收 ] => 手動測試音訊,判斷畫面太精簡
+5. [ 視覺變體 ] => 從十個變體中挑選較優秀的設計
 
-過程中沒有寫程式，而是再做整體判斷與規劃
+過程中沒有寫程式，而是在做整體判斷與規劃
 
 **因為探索的成本降到接近零之後,
 可以先大量生成再挑,而不是一次做對**
 
 我認為最難的還是寫規格那一步，
-規格難寫是因為我一開始不知道自己要什麼
+規格難寫是因為我一開始不知道自己要什麼，
 階段一之所以存在,本質上是在補這個缺口——
 先用低成本的生成把領域摸熟,規格才寫得出來。
 
