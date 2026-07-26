@@ -14,7 +14,7 @@
 完成效果如下:
 ![](demo_img_gif/demo.gif)
 
-> 專案已開源:[github.com/yu-chen-yeh-franky/claude-code-pipeline-lab](https://github.com/yu-chen-yeh-franky/claude-code-pipeline-lab)
+> 專案已開源:[github.com/yu-chen-yeh-franky/ai-pipeline-lab-Step-Sequencer](https://github.com/yu-chen-yeh-franky/ai-pipeline-lab-Step-Sequencer)
 > 本文提到的 SKILL、spec 都在 repo 裡。
 
 專案技術棧: Vue 3 + Storybook
@@ -23,9 +23,9 @@
 
 以下都是我自己寫的 Claude Code skill,不是內建功能,原始碼都在 repo 裡:
 
-- **[create-component](https://github.com/yu-chen-yeh-franky/claude-code-pipeline-lab/blob/main/.claude/skills/create-component/SKILL.md)**
+- **[create-component](https://github.com/yu-chen-yeh-franky/ai-pipeline-lab-Step-Sequencer/blob/main/.claude/skills/create-component/SKILL.md)**
   建元件時,元件 + stories + Showcase 註冊三者成對產生
-- **[view-variants](https://github.com/yu-chen-yeh-franky/claude-code-pipeline-lab/blob/main/.claude/skills/view-variants/SKILL.md)**
+- **[view-variants](https://github.com/yu-chen-yeh-franky/ai-pipeline-lab-Step-Sequencer/blob/main/.claude/skills/view-variants/SKILL.md)**
   對一個 view 一次生成 N 個視覺變體供挑選
 
 ## 核心模式
@@ -138,7 +138,7 @@ AI 生成的code 成本很低，所以策略是大量生成再人工挑選
 
 換句話說:大量生成不只是為了產能,也是為了讓我有東西可以判斷。
 
-專案原始碼:[github.com/yu-chen-yeh-franky/claude-code-pipeline-lab](https://github.com/yu-chen-yeh-franky/claude-code-pipeline-lab)
+專案原始碼:[github.com/yu-chen-yeh-franky/ai-pipeline-lab-Step-Sequencer](https://github.com/yu-chen-yeh-franky/ai-pipeline-lab-Step-Sequencer)
 
 裡面包含本文提到的所有 SKILL、`docs/step-sequencer-spec.md` 完整規格,
 以及十個視覺變體的實際程式碼。
